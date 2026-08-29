@@ -10,6 +10,9 @@ declare
 begin
   select id into v_lab_id from labs where slug = 'iot-virtual-lab';
 
+  -- Clear existing experiments for this lab to prevent duplicate entries on re-run
+  delete from experiments where lab_id = v_lab_id;
+
   -- ============================================================
   -- EXP 01: LED & DHT11 Temperature/Humidity Sensor (Arduino)
   -- ============================================================
@@ -357,7 +360,7 @@ begin
   (v_exp_id,'components','Components Required',3,'{"items":[{"name":"Raspberry Pi","quantity":1},{"name":"DHT11 Sensor","quantity":1},{"name":"10kΩ Pull-up Resistor","quantity":1},{"name":"Connecting Wires","quantity":4}]}'),
   (v_exp_id,'circuit','Circuit Diagram',4,'{"connections":[{"from":"DHT11 VCC","to":"3.3V (Pin 1)"},{"from":"DHT11 GND","to":"GND (Pin 6)"},{"from":"DHT11 DATA","to":"GPIO4 (Pin 7) + 10kΩ pull-up to 3.3V"}]}'),
   (v_exp_id,'procedure','Procedure',5,'{"steps":["Install library: pip3 install Adafruit_DHT","Connect DHT11 DATA to GPIO4 with 10kΩ pull-up.","Create dht_rpi.py and run: python3 dht_rpi.py","Observe readings every 2 seconds.","Check dht_log.csv for logged data."]}'),
-  (v_exp_id,'code','Python Code',6,'{"language":"python","platform":"Raspberry Pi","code":"import Adafruit_DHT, time\n\nDHT_SENSOR = Adafruit_DHT.DHT11\nDHT_PIN    = 4\n\nwhile True:\n    humidity, temperature = Adafruit_DHT.read_retry(DHT_SENSOR, DHT_PIN)\n    if humidity is not None and temperature is not None:\n        print(f\"Temp={temperature:.1f}C  Humidity={humidity:.1f}%\")\n        with open(\"dht_log.csv\",\"a\") as f:\n            f.write(f\"{time.strftime(\\'%Y-%m-%d %H:%M:%S\\')},{temperature:.1f},{humidity:.1f}\\n\")\n    else:\n        print(\"Sensor read failed\")\n    time.sleep(2)"}'),
+  (v_exp_id,'code','Python Code',6,'{"language":"python","platform":"Raspberry Pi","code":"import Adafruit_DHT, time\n\nDHT_SENSOR = Adafruit_DHT.DHT11\nDHT_PIN    = 4\n\nwhile True:\n    humidity, temperature = Adafruit_DHT.read_retry(DHT_SENSOR, DHT_PIN)\n    if humidity is not None and temperature is not None:\n        print(f\"Temp={temperature:.1f}C  Humidity={humidity:.1f}%\")\n        with open(\"dht_log.csv\",\"a\") as f:\n            f.write(f\"{time.strftime(''%Y-%m-%d %H:%M:%S'')},{temperature:.1f},{humidity:.1f}\\n\")\n    else:\n        print(\"Sensor read failed\")\n    time.sleep(2)"}'),
   (v_exp_id,'references','References',9,'{"items":[{"title":"Adafruit DHT Python Library","url":"https://github.com/adafruit/Adafruit_Python_DHT"}]}');
 
   insert into simulations (experiment_id,type,title,config) values (v_exp_id,'builtin_js','DHT11 RPi Simulation','{"sim_type":"dht11"}');

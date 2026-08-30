@@ -1,7 +1,7 @@
 'use server'
 
 import { auth } from '@clerk/nextjs/server'
-import { createServerSupabaseClient } from '@/lib/supabase/server'
+import { createAdminSupabaseClient } from '@/lib/supabase/admin'
 
 export async function markSectionVisited(
   experimentId: string,
@@ -11,7 +11,7 @@ export async function markSectionVisited(
   const { userId } = await auth()
   if (!userId) return
 
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
 
   const { data: profile } = await supabase
     .from('profiles')
@@ -67,7 +67,7 @@ export async function markExperimentComplete(
   const { userId } = await auth()
   if (!userId) return
 
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
 
   const { data: profile } = await supabase
     .from('profiles')

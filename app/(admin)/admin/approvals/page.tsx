@@ -1,9 +1,9 @@
-import { createServerSupabaseClient } from '@/lib/supabase/server'
+import { createAdminSupabaseClient } from '@/lib/supabase/admin'
 import { ApprovalActions } from './_components/approval-actions'
 import { Clock, CheckCircle2, XCircle, Users } from 'lucide-react'
 
 async function getPendingEducators() {
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
   const { data } = await supabase
     .from('profiles')
     .select('id, first_name, last_name, email, employee_no, department, phone, created_at, approval_status')
@@ -14,7 +14,7 @@ async function getPendingEducators() {
 }
 
 async function getApprovedCount() {
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
   const { count } = await supabase
     .from('profiles')
     .select('id', { count: 'exact', head: true })

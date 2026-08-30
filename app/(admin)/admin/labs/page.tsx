@@ -1,10 +1,10 @@
-import { createServerSupabaseClient } from '@/lib/supabase/server'
+import { createAdminSupabaseClient } from '@/lib/supabase/admin'
 import Link from 'next/link'
 import { Plus } from 'lucide-react'
 import { LabsTable } from './_components/labs-table'
 
 async function getLabs() {
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
   const { data: labs } = await supabase
     .from('labs')
     .select('id, slug, title, difficulty, published, created_at')

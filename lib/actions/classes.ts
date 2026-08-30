@@ -2,7 +2,7 @@
 
 import { auth } from '@clerk/nextjs/server'
 import { revalidatePath } from 'next/cache'
-import { createServerSupabaseClient } from '@/lib/supabase/server'
+import { createAdminSupabaseClient } from '@/lib/supabase/admin'
 
 function generateJoinCode(): string {
   const letters = Math.random().toString(36).slice(2, 5).toUpperCase()
@@ -14,7 +14,7 @@ async function getEducatorProfile() {
   const { userId } = await auth()
   if (!userId) return null
 
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
   const { data } = await supabase
     .from('profiles')
     .select('id, role')
@@ -35,7 +35,7 @@ export async function createClass(data: {
   if (!profile) return { success: false, error: 'Not authenticated' }
   if (profile.role !== 'educator') return { success: false, error: 'Not an educator' }
 
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
   const joinCode = generateJoinCode()
 
   const { data: created, error } = await supabase
@@ -71,7 +71,7 @@ export async function updateClass(
   const profile = await getEducatorProfile()
   if (!profile) return { success: false, error: 'Not authenticated' }
 
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
 
   // Verify ownership
   const { data: cls } = await supabase
@@ -102,7 +102,7 @@ export async function assignLab(
   const profile = await getEducatorProfile()
   if (!profile) return { success: false, error: 'Not authenticated' }
 
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
 
   const { data: cls } = await supabase
     .from('classes')
@@ -131,7 +131,7 @@ export async function removeLabFromClass(
   const profile = await getEducatorProfile()
   if (!profile) return { success: false, error: 'Not authenticated' }
 
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
 
   const { data: cls } = await supabase
     .from('classes')
@@ -161,7 +161,7 @@ export async function reorderLab(
   const profile = await getEducatorProfile()
   if (!profile) return { success: false, error: 'Not authenticated' }
 
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
 
   const { data: cls } = await supabase
     .from('classes')
@@ -191,7 +191,7 @@ export async function updateLabUnlockAt(
   const profile = await getEducatorProfile()
   if (!profile) return { success: false, error: 'Not authenticated' }
 
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
 
   const { data: cls } = await supabase
     .from('classes')
@@ -220,7 +220,7 @@ export async function generateInviteLink(
   const profile = await getEducatorProfile()
   if (!profile) return { success: false, error: 'Not authenticated' }
 
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
 
   const { data: cls } = await supabase
     .from('classes')
@@ -266,7 +266,7 @@ export async function addStudentManual(
   const profile = await getEducatorProfile()
   if (!profile) return { success: false, error: 'Not authenticated' }
 
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
 
   const { data: cls } = await supabase
     .from('classes')
@@ -339,7 +339,7 @@ export async function updateEnrollment(
   const profile = await getEducatorProfile()
   if (!profile) return { success: false, error: 'Not authenticated' }
 
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
 
   // Verify educator owns the class for this enrollment
   const { data: enrollment } = await supabase
@@ -380,7 +380,7 @@ export async function regenerateJoinCode(
   const profile = await getEducatorProfile()
   if (!profile) return { success: false, error: 'Not authenticated' }
 
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
 
   const { data: cls } = await supabase
     .from('classes')
@@ -419,7 +419,7 @@ export async function updateClassQuizSettings(
   const profile = await getEducatorProfile()
   if (!profile) return { success: false, error: 'Not authenticated' }
 
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
 
   const { data: cls } = await supabase
     .from('classes')

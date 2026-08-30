@@ -49,7 +49,7 @@ export function useSupabaseClient() {
           async accessToken() {
             // Get the Clerk session token and pass it to Supabase
             // Returns null if no active session
-            return session?.getToken() ?? null
+            return session?.getToken({ template: 'supabase' }) ?? null
           },
         },
       ),

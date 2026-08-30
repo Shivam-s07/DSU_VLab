@@ -1,7 +1,7 @@
 import { auth } from '@clerk/nextjs/server'
 import { notFound, redirect } from 'next/navigation'
 import Link from 'next/link'
-import { createServerSupabaseClient } from '@/lib/supabase/server'
+import { createAdminSupabaseClient } from '@/lib/supabase/admin'
 import {
   ArrowLeft,
   BookOpen,
@@ -20,7 +20,7 @@ export default async function ClassPage({
   const { userId } = await auth()
   if (!userId) redirect('/sign-in')
 
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
 
   const { data: profile } = await supabase
     .from('profiles')

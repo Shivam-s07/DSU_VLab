@@ -1,6 +1,6 @@
 import { auth } from '@clerk/nextjs/server'
 import { redirect } from 'next/navigation'
-import { createServerSupabaseClient } from '@/lib/supabase/server'
+import { createAdminSupabaseClient } from '@/lib/supabase/admin'
 import { StudentShell } from '@/components/layout/StudentShell'
 
 export default async function StudentLayout({
@@ -14,13 +14,17 @@ export default async function StudentLayout({
     redirect('/sign-in')
   }
 
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
 
-  const { data: profile } = await supabase
+  const { data: profile, error } = await supabase
     .from('profiles')
     .select('id, first_name, last_name, email, avatar_url, profile_completed, role, is_admin')
     .eq('clerk_user_id', userId)
     .single()
+
+  if (error) {
+    console.error('[StudentLayout] Profile fetch error:', error)
+  }
 
   if (!profile) {
     redirect('/onboarding')

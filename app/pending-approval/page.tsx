@@ -1,15 +1,15 @@
 import { auth } from '@clerk/nextjs/server'
 import { redirect } from 'next/navigation'
-import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { Clock, XCircle, CheckCircle, LogOut } from 'lucide-react'
 import Link from 'next/link'
 import { SignOutButton } from '@clerk/nextjs'
+import { createAdminSupabaseClient } from '@/lib/supabase/admin'
 
 export default async function PendingApprovalPage() {
   const { userId } = await auth()
   if (!userId) redirect('/sign-in')
 
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
   const { data: profile } = await supabase
     .from('profiles')
     .select('first_name, role, approval_status, profile_completed')

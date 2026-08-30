@@ -1,6 +1,6 @@
 import { auth } from '@clerk/nextjs/server'
 import { redirect } from 'next/navigation'
-import { createServerSupabaseClient } from '@/lib/supabase/server'
+import { createAdminSupabaseClient } from '@/lib/supabase/admin'
 import { EducatorSidebar } from './educator-sidebar'
 
 export default async function EducatorLayout({
@@ -11,7 +11,7 @@ export default async function EducatorLayout({
   const { userId } = await auth()
   if (!userId) redirect('/sign-in')
 
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
   const { data: profile } = await supabase
     .from('profiles')
     .select('id, role, is_admin, profile_completed, approval_status, first_name, last_name, email')

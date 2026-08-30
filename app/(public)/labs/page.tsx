@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { Badge } from '@/components/ui/badge'
 import { FlaskConical, BookOpen, Lock } from 'lucide-react'
-import { createServerSupabaseClient } from '@/lib/supabase/server'
+import { createAdminSupabaseClient } from '@/lib/supabase/admin'
 
 const difficultyConfig: Record<
   string,
@@ -22,7 +22,7 @@ const difficultyConfig: Record<
 }
 
 export default async function PublicLabsPage() {
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
 
   // Fetch published labs
   const { data: labs } = await supabase

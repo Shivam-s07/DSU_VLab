@@ -4,6 +4,7 @@ export default function ProfilePage() {
   return (
     <div className="min-h-screen bg-[#f7f7f7] flex items-start justify-center py-12 px-4">
       <UserProfile
+        routing="hash"
         appearance={{
           elements: {
             rootBox: 'shadow-none w-full max-w-3xl',

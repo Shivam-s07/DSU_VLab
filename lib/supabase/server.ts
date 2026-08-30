@@ -33,7 +33,9 @@ export async function createServerSupabaseClient() {
       async accessToken() {
         // Get the Clerk session token and pass it to Supabase
         // This enables Row Level Security policies to work with Clerk user IDs
-        return (await auth()).getToken()
+        const token = await (await auth()).getToken({ template: 'supabase' })
+        console.log('[Supabase Server Client] Token generated:', token ? 'YES' : 'NO')
+        return token
       },
     },
   )

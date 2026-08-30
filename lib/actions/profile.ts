@@ -1,7 +1,6 @@
 'use server'
 
 import { auth, currentUser } from '@clerk/nextjs/server'
-import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { createAdminSupabaseClient } from '@/lib/supabase/admin'
 import type { Tables, TablesUpdate } from '@/types/database'
 
@@ -30,7 +29,7 @@ export async function ensureProfile(): Promise<Profile | null> {
   const { userId } = await auth()
   if (!userId) return null
 
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
 
   // Check if profile already exists
   const { data: existing } = await supabase
@@ -83,7 +82,7 @@ export async function completeOnboarding(
     return { success: false, error: 'Not authenticated' }
   }
 
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
 
   const updatePayload: TablesUpdate<'profiles'> = {
     role: data.role,
@@ -151,7 +150,14 @@ export async function getMyProfile(): Promise<Profile | null> {
   const { userId } = await auth()
   if (!userId) return null
 
-  const supabase = await createServerSupabaseClient()
+  // Use admin client here to ensure we always can read the profile 
+  // regardless of Clerk JWT template configuration
+  let supabase
+  try {
+    supabase = createAdminSupabaseClient()
+  } catch {
+    supabase = createAdminSupabaseClient()
+  }
 
   const { data, error } = await supabase
     .from('profiles')

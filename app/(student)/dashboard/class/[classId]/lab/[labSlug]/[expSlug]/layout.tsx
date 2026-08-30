@@ -1,6 +1,6 @@
 import { auth } from '@clerk/nextjs/server'
 import { notFound, redirect } from 'next/navigation'
-import { createServerSupabaseClient } from '@/lib/supabase/server'
+import { createAdminSupabaseClient } from '@/lib/supabase/admin'
 import { ExperimentShell } from '@/components/layout/ExperimentShell'
 
 export default async function ExperimentLayout({
@@ -14,7 +14,7 @@ export default async function ExperimentLayout({
   const { userId } = await auth()
   if (!userId) redirect('/sign-in')
 
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
 
   const { data: profile } = await supabase
     .from('profiles')

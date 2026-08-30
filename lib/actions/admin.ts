@@ -1,7 +1,7 @@
 'use server'
 
 import { auth } from '@clerk/nextjs/server'
-import { createServerSupabaseClient } from '@/lib/supabase/server'
+import { createAdminSupabaseClient } from '@/lib/supabase/admin'
 import { revalidatePath } from 'next/cache'
 
 // ─── Helper ──────────────────────────────────────────────────────────────────
@@ -10,7 +10,7 @@ async function requireAdmin(): Promise<void> {
   const { userId } = await auth()
   if (!userId) throw new Error('Not authenticated')
 
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
   const { data, error } = await supabase
     .from('profiles')
     .select('is_admin')
@@ -33,7 +33,7 @@ export async function createLab(data: {
 }): Promise<{ success: boolean; labId?: string; error?: string }> {
   try {
     await requireAdmin()
-    const supabase = await createServerSupabaseClient()
+    const supabase = createAdminSupabaseClient()
 
     const { data: lab, error } = await supabase
       .from('labs')
@@ -69,7 +69,7 @@ export async function updateLab(
 ): Promise<{ success: boolean; error?: string }> {
   try {
     await requireAdmin()
-    const supabase = await createServerSupabaseClient()
+    const supabase = createAdminSupabaseClient()
 
     const { error } = await supabase
       .from('labs')
@@ -87,7 +87,7 @@ export async function updateLab(
 export async function deleteLab(labId: string): Promise<{ success: boolean; error?: string }> {
   try {
     await requireAdmin()
-    const supabase = await createServerSupabaseClient()
+    const supabase = createAdminSupabaseClient()
 
     const { error } = await supabase.from('labs').delete().eq('id', labId)
     if (error) return { success: false, error: error.message }
@@ -112,7 +112,7 @@ export async function createExperiment(
 ): Promise<{ success: boolean; experimentId?: string; error?: string }> {
   try {
     await requireAdmin()
-    const supabase = await createServerSupabaseClient()
+    const supabase = createAdminSupabaseClient()
 
     // Calculate next order_index
     const { data: existing } = await supabase
@@ -160,7 +160,7 @@ export async function updateExperiment(
 ): Promise<{ success: boolean; error?: string }> {
   try {
     await requireAdmin()
-    const supabase = await createServerSupabaseClient()
+    const supabase = createAdminSupabaseClient()
 
     const { error } = await supabase
       .from('experiments')
@@ -180,7 +180,7 @@ export async function deleteExperiment(
 ): Promise<{ success: boolean; error?: string }> {
   try {
     await requireAdmin()
-    const supabase = await createServerSupabaseClient()
+    const supabase = createAdminSupabaseClient()
 
     const { error } = await supabase.from('experiments').delete().eq('id', experimentId)
     if (error) return { success: false, error: error.message }
@@ -203,7 +203,7 @@ export async function createSection(
 ): Promise<{ success: boolean; sectionId?: string; error?: string }> {
   try {
     await requireAdmin()
-    const supabase = await createServerSupabaseClient()
+    const supabase = createAdminSupabaseClient()
 
     const { data: section, error } = await supabase
       .from('experiment_sections')
@@ -238,7 +238,7 @@ export async function updateSection(
 ): Promise<{ success: boolean; error?: string }> {
   try {
     await requireAdmin()
-    const supabase = await createServerSupabaseClient()
+    const supabase = createAdminSupabaseClient()
 
     const updateData: Record<string, unknown> = { updated_at: new Date().toISOString() }
     if (data.title !== undefined) updateData.title = data.title
@@ -264,7 +264,7 @@ export async function archiveSection(
 ): Promise<{ success: boolean; error?: string }> {
   try {
     await requireAdmin()
-    const supabase = await createServerSupabaseClient()
+    const supabase = createAdminSupabaseClient()
 
     const { error } = await supabase
       .from('experiment_sections')
@@ -293,7 +293,7 @@ export async function addQuizQuestion(
 ): Promise<{ success: boolean; questionId?: string; error?: string }> {
   try {
     await requireAdmin()
-    const supabase = await createServerSupabaseClient()
+    const supabase = createAdminSupabaseClient()
 
     // Calculate next order_number
     const { data: existing } = await supabase
@@ -342,7 +342,7 @@ export async function editQuizQuestion(
 ): Promise<{ success: boolean; newQuestionId?: string; error?: string }> {
   try {
     await requireAdmin()
-    const supabase = await createServerSupabaseClient()
+    const supabase = createAdminSupabaseClient()
 
     // Get old question
     const { data: old, error: fetchError } = await supabase
@@ -396,7 +396,7 @@ export async function archiveQuizQuestion(
 ): Promise<{ success: boolean; error?: string }> {
   try {
     await requireAdmin()
-    const supabase = await createServerSupabaseClient()
+    const supabase = createAdminSupabaseClient()
 
     const { error } = await supabase
       .from('quiz_questions')
@@ -422,7 +422,7 @@ export async function approveEducator(
 ): Promise<{ success: boolean; error?: string }> {
   try {
     await requireAdmin()
-    const supabase = await createServerSupabaseClient()
+    const supabase = createAdminSupabaseClient()
     const { error } = await supabase
       .from('profiles')
       .update({ approval_status: 'approved', updated_at: new Date().toISOString() })
@@ -441,7 +441,7 @@ export async function rejectEducator(
 ): Promise<{ success: boolean; error?: string }> {
   try {
     await requireAdmin()
-    const supabase = await createServerSupabaseClient()
+    const supabase = createAdminSupabaseClient()
     const { error } = await supabase
       .from('profiles')
       .update({ approval_status: 'rejected', updated_at: new Date().toISOString() })
@@ -461,7 +461,7 @@ export async function updateUserRole(
 ): Promise<{ success: boolean; error?: string }> {
   try {
     await requireAdmin()
-    const supabase = await createServerSupabaseClient()
+    const supabase = createAdminSupabaseClient()
 
     const { error } = await supabase
       .from('profiles')
@@ -482,7 +482,7 @@ export async function toggleAdminFlag(
 ): Promise<{ success: boolean; error?: string }> {
   try {
     await requireAdmin()
-    const supabase = await createServerSupabaseClient()
+    const supabase = createAdminSupabaseClient()
 
     const { error } = await supabase
       .from('profiles')
@@ -505,7 +505,7 @@ export async function updateFeedbackForm(
 ): Promise<{ success: boolean; error?: string }> {
   try {
     await requireAdmin()
-    const supabase = await createServerSupabaseClient()
+    const supabase = createAdminSupabaseClient()
 
     const { error } = await supabase
       .from('feedback_forms')
@@ -532,7 +532,7 @@ export async function addFeedbackQuestion(
 ): Promise<{ success: boolean; questionId?: string; error?: string }> {
   try {
     await requireAdmin()
-    const supabase = await createServerSupabaseClient()
+    const supabase = createAdminSupabaseClient()
 
     const { data: existing } = await supabase
       .from('feedback_questions')
@@ -572,7 +572,7 @@ export async function archiveFeedbackQuestion(
 ): Promise<{ success: boolean; error?: string }> {
   try {
     await requireAdmin()
-    const supabase = await createServerSupabaseClient()
+    const supabase = createAdminSupabaseClient()
 
     const { error } = await supabase
       .from('feedback_questions')
@@ -604,7 +604,7 @@ export async function updateQuiz(
 ): Promise<{ success: boolean; error?: string }> {
   try {
     await requireAdmin()
-    const supabase = await createServerSupabaseClient()
+    const supabase = createAdminSupabaseClient()
 
     const { error } = await supabase
       .from('quizzes')
@@ -628,7 +628,7 @@ export async function updateSimulation(
 ): Promise<{ success: boolean; error?: string }> {
   try {
     await requireAdmin()
-    const supabase = await createServerSupabaseClient()
+    const supabase = createAdminSupabaseClient()
 
     const { error } = await supabase
       .from('simulations')

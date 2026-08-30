@@ -1,8 +1,8 @@
-import { createServerSupabaseClient } from '@/lib/supabase/server'
+import { createAdminSupabaseClient } from '@/lib/supabase/admin'
 import { FlaskConical, Beaker, Users, BookOpen } from 'lucide-react'
 
 async function getStats() {
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
 
   const [labsRes, experimentsRes, usersRes, classesRes, recentUsersRes] = await Promise.all([
     supabase.from('labs').select('id', { count: 'exact', head: true }),

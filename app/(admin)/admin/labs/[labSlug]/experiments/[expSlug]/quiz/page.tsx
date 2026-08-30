@@ -1,4 +1,4 @@
-import { createServerSupabaseClient } from '@/lib/supabase/server'
+import { createAdminSupabaseClient } from '@/lib/supabase/admin'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { QuizSettingsForm } from './_components/quiz-settings-form'
@@ -23,7 +23,7 @@ export default async function QuizEditorPage({
 
   if (!quizId) notFound()
 
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
 
   const { data: lab } = await supabase.from('labs').select('id, title, slug').eq('slug', labSlug).single()
   if (!lab) notFound()

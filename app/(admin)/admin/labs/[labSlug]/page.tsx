@@ -1,4 +1,4 @@
-import { createServerSupabaseClient } from '@/lib/supabase/server'
+import { createAdminSupabaseClient } from '@/lib/supabase/admin'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { ChevronLeft, Plus } from 'lucide-react'
@@ -7,7 +7,7 @@ import { ExperimentCards } from './_components/experiment-cards'
 import { AddExperimentForm } from './_components/add-experiment-form'
 
 async function getLabData(slug: string) {
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
 
   const { data: lab } = await supabase
     .from('labs')

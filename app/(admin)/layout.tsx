@@ -1,5 +1,5 @@
 import { auth } from '@clerk/nextjs/server'
-import { createServerSupabaseClient } from '@/lib/supabase/server'
+import { createAdminSupabaseClient } from '@/lib/supabase/admin'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { LayoutDashboard, FlaskConical, Users, ChevronRight, ShieldCheck } from 'lucide-react'
@@ -7,7 +7,7 @@ import { LayoutDashboard, FlaskConical, Users, ChevronRight, ShieldCheck } from 
 async function checkAdmin(): Promise<{ isAdmin: boolean; pendingCount: number }> {
   const { userId } = await auth()
   if (!userId) return { isAdmin: false, pendingCount: 0 }
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
   const { data } = await supabase
     .from('profiles')
     .select('is_admin')

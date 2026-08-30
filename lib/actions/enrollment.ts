@@ -1,7 +1,6 @@
 'use server'
 
 import { auth } from '@clerk/nextjs/server'
-import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { createAdminSupabaseClient } from '@/lib/supabase/admin'
 
 export async function joinByCode(
@@ -12,7 +11,7 @@ export async function joinByCode(
     return { success: false, error: 'Not authenticated' }
   }
 
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
   // Use admin client for class lookup — student has no RLS access to classes
   // they haven't joined yet, so the join_code lookup would return nothing otherwise.
   const adminSupabase = createAdminSupabaseClient()

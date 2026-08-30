@@ -1,4 +1,4 @@
-import { createServerSupabaseClient } from '@/lib/supabase/server'
+import { createAdminSupabaseClient } from '@/lib/supabase/admin'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { FeedbackSettingsForm } from './_components/feedback-settings-form'
@@ -6,7 +6,7 @@ import { FeedbackQuestionsList } from './_components/feedback-questions-list'
 import { AddFeedbackQuestionForm } from './_components/add-feedback-question-form'
 
 async function getFeedbackData(labSlug: string, expSlug: string) {
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
 
   const { data: lab } = await supabase
     .from('labs')

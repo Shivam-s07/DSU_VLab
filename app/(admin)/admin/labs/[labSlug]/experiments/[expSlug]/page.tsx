@@ -1,4 +1,4 @@
-import { createServerSupabaseClient } from '@/lib/supabase/server'
+import { createAdminSupabaseClient } from '@/lib/supabase/admin'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { ExperimentInfoEditor } from './_components/experiment-info-editor'
@@ -23,7 +23,7 @@ type SectionWithMeta = {
 }
 
 async function getExperimentData(labSlug: string, expSlug: string) {
-  const supabase = await createServerSupabaseClient()
+  const supabase = createAdminSupabaseClient()
 
   const { data: lab } = await supabase
     .from('labs').select('id, title, slug').eq('slug', labSlug).single()
